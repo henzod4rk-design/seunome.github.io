@@ -1,0 +1,11 @@
+:root{--bg:#000;--s1:#0d120f;--s2:#161e19;--line:#24312a;--gold:#2fbf71;--tx:#e8f3ec;--mu:#7d9487;--ember:#c0463a}
+.btn,.toast{color:#03140a}
+.back{background:none;border:0;color:var(--gold);font:inherit;font-weight:700;min-height:44px;padding:0;margin-bottom:.4rem}
+.menu{display:grid;gap:.7rem}
+.mi{text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);color:var(--tx);font:inherit;padding:.9rem 1rem;min-height:64px;position:relative}
+.mi b{display:block;font-family:Georgia,serif;font-size:1.05rem}
+.mi span{color:var(--mu);font-size:.85rem}
+.mi em{position:absolute;right:.8rem;top:.8rem;font-style:normal;font-size:.75rem;color:var(--mu);border:1px solid var(--line);border-radius:99px;padding:0 .5rem}
+.mi[data-on="1"]{border-color:var(--gold)}
+.newcard{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:64px;border:2px dashed var(--gold);border-radius:var(--r);color:var(--gold);font-weight:700;margin-bottom:1rem;cursor:pointer}
+.newcard span{font-size:1.8rem;line-height:1}
