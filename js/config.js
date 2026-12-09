@@ -1,0 +1,2 @@
+/* Configuração do Firebase. As chaves web do Firebase não são secretas: quem protege os dados são as regras do banco. */
+const FIREBASE_CONFIG={apiKey:"AIzaSyBgRtDQe0btLYOTwSSlG9zySC54rcT_RF4",authDomain:"meu-rpg-ce781.firebaseapp.com",projectId:"meu-rpg-ce781",storageBucket:"meu-rpg-ce781.firebasestorage.app",messagingSenderId:"29981578644",appId:"1:29981578644:web:21235e9186bdbb7684ab81"};
