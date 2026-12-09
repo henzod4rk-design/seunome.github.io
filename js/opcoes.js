@@ -68,8 +68,13 @@
     'Lora':'Leitura confortável',
     'Roboto':'Moderna e simples',
     'Nunito':'Arredondada e amigável',
-    'Inter':'Moderna e limpa'
+    'Inter':'Moderna e limpa',
+    'Sans':'Sem serifa, simples e moderna',
+    'Papyrus':'Antiga, rústica e fantástica'
   };
+
+  const nomeFonte = fonte =>
+    fonte === 'Sans' ? 'Open Sans' : fonte;
 
   let cores = {...PADRAO};
 
@@ -86,19 +91,30 @@
     return 'meurpg.aparencia.' + id;
   };
 
-  /* FONTES */
+  /* =========================================
+     FONTES
+  ========================================= */
 
   function carregarFontesGoogle() {
     if (document.getElementById('google-rpg-fonts')) return;
 
     const link = document.createElement('link');
+
     link.id = 'google-rpg-fonts';
     link.rel = 'stylesheet';
 
     link.href =
-      'https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@400;700&family=Inter:wght@400;700&family=Lora:wght@400;700&family=MedievalSharp&family=Nunito:wght@400;700&family=Roboto:wght@400;700&display=swap';
+      'https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@400;700&family=Inter:wght@400;700&family=Lora:wght@400;700&family=MedievalSharp&family=Nunito:wght@400;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&display=swap';
 
     document.head.appendChild(link);
+  }
+
+  function familiaFonte(fonte) {
+    if (fonte === 'Papyrus') {
+      return '"Papyrus", "Comic Sans MS", fantasy';
+    }
+
+    return '"' + nomeFonte(fonte) + '", sans-serif';
   }
 
   function aplicarFontes() {
@@ -108,12 +124,12 @@
 
     document.documentElement.style.setProperty(
       '--font-title',
-      '"' + titulo + '", serif'
+      familiaFonte(titulo)
     );
 
     document.documentElement.style.setProperty(
       '--font-body',
-      '"' + fonteTexto + '", sans-serif'
+      familiaFonte(fonteTexto)
     );
   }
 
@@ -133,8 +149,8 @@
       ? fonteTexto
       : fonteTitulo;
 
-    titulo.style.fontFamily = `"${fTitulo}", serif`;
-    texto.style.fontFamily = `"${fonteTexto}", sans-serif`;
+    titulo.style.fontFamily = familiaFonte(fTitulo);
+    texto.style.fontFamily = familiaFonte(fonteTexto);
   }
 
   function atualizarModoFontes() {
@@ -152,7 +168,9 @@
     atualizarPreviaFontes();
   }
 
-  /* CORES */
+  /* =========================================
+     CORES
+  ========================================= */
 
   function aplicar() {
     Object.entries(cores).forEach(([k,v]) => {
@@ -258,7 +276,9 @@
     atualizarControles();
   }
 
-  /* ENGRENAGEM */
+  /* =========================================
+     ENGRENAGEM
+  ========================================= */
 
   function criarEngrenagem() {
     if (document.getElementById('settingsGear')) return;
@@ -275,7 +295,9 @@
     document.body.appendChild(b);
   }
 
-  /* MENU DE CONFIGURAÇÕES */
+  /* =========================================
+     MENU DE CONFIGURAÇÕES
+  ========================================= */
 
   function abrir() {
     if (document.getElementById('settingsOverlay')) return;
@@ -607,7 +629,9 @@
     atualizarPreviaFontes();
   }
 
-  /* INICIALIZAÇÃO */
+  /* =========================================
+     INICIALIZAÇÃO
+  ========================================= */
 
   carregar();
 
