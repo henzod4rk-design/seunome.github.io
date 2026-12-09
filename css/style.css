@@ -271,3 +271,34 @@ label{font-size:.9rem;color:var(--mu)}
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* =========================================
+   FONTES PERSONALIZÁVEIS
+========================================= */
+
+body {
+  font-family: var(--font-body, system-ui, sans-serif);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title, Georgia, serif);
+}
+
+.font-preview {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow-wrap: anywhere;
+}
+
+.font-preview h2 {
+  margin-top: .8rem;
+  color: var(--gold);
+}
+
+.font-preview p {
+  color: var(--tx);
+  line-height: 1.6;
+}
